@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Calp — Referências Criativas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy:   #0a0e1a;
+  --navy-2: #111827;
+  --navy-3: #1a2235;
+  --navy-4: #232d42;
+  --gold:   #c9a86a;
+  --white:  #f0eff0;
+  --muted:  #7a8399;
+  --r: 8px;
+  --pad: clamp(16px, 4vw, 48px);
+}
+html { scroll-behavior: smooth; }
+body { background: var(--navy); color: var(--white); font-family: 'Inter', sans-serif; min-height: 100vh; -webkit-tap-highlight-color: transparent; }
+
+/* ── HEADER ─────────────────────────────────────── */
+header {
+  padding: 14px var(--pad);
+  display: flex; align-items: center; gap: 12px;
+  border-bottom: 1px solid rgba(201,168,106,0.12);
+  position: sticky; top: 0;
+  background: rgba(10,14,26,0.97); backdrop-filter: blur(14px);
+  z-index: 100;
+}
+.logo-mark {
+  width: 32px; height: 32px; background: var(--gold); border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 800; color: var(--navy); flex-shrink: 0;
+}
+.header-text { min-width: 0; }
+.header-text h1 { font-size: 14px; font-weight: 700; color: var(--white); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.header-text p  { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.header-actions { margin-left: auto; display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
+.search-wrap {
+  position: relative; display: flex; align-items: center;
+}
+.search-wrap svg { position: absolute; left: 9px; pointer-events: none; color: var(--muted); }
+.search-box {
+  background: var(--navy-3); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 6px; padding: 7px 10px 7px 30px; color: var(--white);
+  font-family: 'Inter', sans-serif; font-size: 12px; outline: none;
+  width: 170px; transition: border-color 0.2s, width 0.3s;
+}
+.search-box:focus { border-color: rgba(201,168,106,0.4); width: 210px; }
+.search-box::placeholder { color: var(--muted); }
+.btn-add-main {
+  background: var(--gold); color: var(--navy); border: none; border-radius: 6px;
+  padding: 8px 14px; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 700;
+  cursor: pointer; white-space: nowrap; transition: background 0.15s;
+  display: flex; align-items: center; gap: 5px;
+}
+.btn-add-main:hover { background: #d4b47a; }
+.btn-add-main:active { transform: scale(0.97); }
+
+/* ── NAV ─────────────────────────────────────────── */
+.nav-wrapper {
+  padding: 0 var(--pad);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  background: var(--navy);
+  position: sticky; top: 61px; z-index: 90;
+  overflow: hidden;
+}
+nav {
+  display: flex; gap: 0; overflow-x: auto;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+}
+nav::-webkit-scrollbar { display: none; }
+.tab-btn {
+  padding: 14px 18px 12px; background: none; border: none;
+  color: var(--muted); font-family: 'Inter', sans-serif;
+  font-size: 13px; font-weight: 500; cursor: pointer;
+  white-space: nowrap; position: relative; transition: color 0.2s;
+  display: flex; align-items: center; gap: 7px;
+  scroll-snap-align: start; flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.tab-btn::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+  height: 2px; background: var(--gold);
+  transform: scaleX(0); transition: transform 0.25s cubic-bezier(0.4,0,0.2,1);
+}
+.tab-btn.active { color: var(--white); }
+.tab-btn.active::after { transform: scaleX(1); }
+.tab-btn:hover:not(.active) { color: rgba(240,239,240,0.7); }
+.tab-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.tab-count {
+  font-size: 10px; font-weight: 600;
+  background: rgba(255,255,255,0.07); padding: 1px 6px; border-radius: 10px; color: var(--muted);
+}
+.tab-btn.active .tab-count { background: rgba(201,168,106,0.15); color: var(--gold); }
+
+/* ── MAIN ────────────────────────────────────────── */
+main { padding: 0 var(--pad) 80px; }
+
+.genre-section { display: none; animation: fadeIn 0.28s ease; }
+.genre-section.active { display: block; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+
+.genre-header {
+  padding: 24px 0 20px;
+  display: flex; align-items: center; gap: 14px;
+}
+.genre-icon {
+  width: 44px; height: 44px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.genre-header-text h2 { font-size: clamp(18px, 4vw, 24px); font-weight: 800; letter-spacing: -0.03em; }
+.genre-header-text p  { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+.sub-label {
+  font-size: 10px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.12em; color: var(--gold); margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+.sub-label::after { content: ''; flex: 1; height: 1px; background: rgba(201,168,106,0.12); }
+
+/* ── GRID ────────────────────────────────────────── */
+.ref-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+/* ── CARD ────────────────────────────────────────── */
+.ref-card {
+  background: var(--navy-3);
+  border-radius: var(--r);
+  border: 1px solid rgba(255,255,255,0.05);
+  overflow: hidden;
+  text-decoration: none;
+  display: flex; flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  cursor: pointer; position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+.ref-card:hover  { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.5); }
+.ref-card:active { transform: scale(0.98); }
+.ref-card.hidden { display: none; }
+
+/* thumb wrapper */
+.card-thumb-wrap {
+  position: relative; overflow: hidden; background: var(--navy-4); flex-shrink: 0;
+}
+.card-thumb-wrap.ratio-landscape { aspect-ratio: 16/9; }
+.card-thumb-wrap.ratio-portrait  { aspect-ratio: 9/16;  }
+.card-thumb-wrap.ratio-square    { aspect-ratio: 1/1;   }
+
+.card-thumb {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.3s;
+}
+.ref-card:hover .card-thumb { transform: scale(1.04); }
+
+/* placeholder */
+.thumb-ph {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 8px; padding: 16px;
+}
+.thumb-ph .ph-ico { font-size: 26px; opacity: 0.5; }
+.thumb-ph .ph-lbl { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+
+.ph-badge {
+  position: absolute; bottom: 7px; left: 7px;
+  border-radius: 4px; padding: 2px 7px;
+  font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #fff;
+}
+
+/* overlay — desktop hover / mobile always subtle */
+.card-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.68) 0%, transparent 55%);
+  display: flex; align-items: flex-end; justify-content: flex-end;
+  padding: 9px; opacity: 0; transition: opacity 0.2s;
+}
+.ref-card:hover .card-overlay { opacity: 1; }
+.overlay-btn {
+  background: rgba(201,168,106,0.95); color: var(--navy);
+  font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+  padding: 5px 10px; border-radius: 4px; text-decoration: none; white-space: nowrap;
+}
+/* mobile: sempre visível */
+@media (hover: none) {
+  .card-overlay { opacity: 1; background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 50%); }
+}
+
+/* card body */
+.card-body { padding: 11px 13px 13px; flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.card-src   { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; }
+.card-title { font-size: 13px; font-weight: 600; color: var(--white); line-height: 1.4; }
+.card-note  { font-size: 11px; color: var(--muted); line-height: 1.5; margin-top: 3px; }
+
+/* add card */
+.add-card {
+  background: transparent; border: 1.5px dashed rgba(201,168,106,0.2);
+  border-radius: var(--r); display: flex; align-items: center;
+  justify-content: center; flex-direction: column; gap: 6px;
+  cursor: pointer; transition: all 0.2s; min-height: 100px;
+  color: var(--muted); font-size: 12px; font-family: 'Inter', sans-serif; font-weight: 500;
+  -webkit-tap-highlight-color: transparent;
+}
+.add-card:hover  { border-color: rgba(201,168,106,0.5); background: rgba(201,168,106,0.04); color: var(--gold); }
+.add-card:active { transform: scale(0.97); }
+.add-card .plus  { font-size: 18px; opacity: 0.5; }
+
+.add-genre-btn {
+  width: 100%; margin-top: 4px; padding: 14px;
+  background: transparent; border: 1.5px dashed rgba(201,168,106,0.15);
+  border-radius: var(--r); display: flex; align-items: center; justify-content: center; gap: 8px;
+  cursor: pointer; color: var(--muted); font-size: 12px; font-family: 'Inter', sans-serif; font-weight: 500;
+  transition: all 0.2s; -webkit-tap-highlight-color: transparent;
+}
+.add-genre-btn:hover { border-color: rgba(201,168,106,0.4); color: var(--gold); }
+
+/* ── MODAL ───────────────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+  z-index: 200; display: flex; align-items: flex-end; justify-content: center;
+  padding: 0; backdrop-filter: blur(6px);
+  opacity: 0; pointer-events: none; transition: opacity 0.22s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--navy-2); border-radius: 16px 16px 0 0;
+  border: 1px solid rgba(201,168,106,0.15); border-bottom: none;
+  padding: 24px 20px 32px; width: 100%; max-width: 560px;
+  transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.32,0.72,0,1);
+  max-height: 92vh; overflow-y: auto;
+}
+.modal-overlay.open .modal { transform: translateY(0); }
+.modal-handle { width: 36px; height: 4px; background: rgba(255,255,255,0.15); border-radius: 2px; margin: 0 auto 20px; }
+.modal h3 { font-size: 16px; font-weight: 700; margin-bottom: 3px; }
+.modal > p { font-size: 12px; color: var(--muted); margin-bottom: 20px; }
+.mf { margin-bottom: 13px; }
+.mf label { display: block; font-size: 10px; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 5px; }
+.mf input, .mf select, .mf textarea {
+  width: 100%; background: var(--navy-3); border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 8px; padding: 11px 12px; color: var(--white);
+  font-family: 'Inter', sans-serif; font-size: 14px; outline: none; transition: border-color 0.2s;
+  -webkit-appearance: none; appearance: none;
+}
+.mf input:focus, .mf select:focus, .mf textarea:focus { border-color: var(--gold); }
+.mf select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%237a8399' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px; }
+.mf select option { background: var(--navy-2); }
+.mf textarea { resize: vertical; min-height: 70px; }
+.modal-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+.btn { padding: 11px 20px; border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; border: none; transition: all 0.15s; }
+.btn-ghost { background: transparent; color: var(--muted); border: 1px solid rgba(255,255,255,0.1); }
+.btn-ghost:hover { border-color: rgba(255,255,255,0.25); color: var(--white); }
+.btn-gold { background: var(--gold); color: var(--navy); flex: 1; }
+.btn-gold:hover  { background: #d4b47a; }
+.btn-gold:active { transform: scale(0.98); }
+
+/* tip box */
+.tip-box {
+  background: rgba(201,168,106,0.06); border: 1px solid rgba(201,168,106,0.15);
+  border-radius: 8px; padding: 10px 13px; margin-bottom: 14px;
+  font-size: 11px; color: rgba(201,168,106,0.8); line-height: 1.5;
+}
+.tip-box strong { color: var(--gold); }
+
+/* ── COVER PANEL (colar capa no card) ───────────── */
+.cover-panel {
+  position: absolute; inset: 0; z-index: 10;
+  background: rgba(10,14,26,0.96); backdrop-filter: blur(6px);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 10px; padding: 14px;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.18s;
+  border-radius: var(--r);
+}
+.ref-card.cover-open .cover-panel { opacity: 1; pointer-events: all; }
+
+.cover-drop {
+  width: 100%; flex: 1;
+  border: 1.5px dashed rgba(201,168,106,0.35);
+  border-radius: 6px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 6px;
+  cursor: pointer; transition: border-color 0.2s, background 0.2s;
+  min-height: 70px; position: relative;
+}
+.cover-drop:hover, .cover-drop.dragover {
+  border-color: var(--gold); background: rgba(201,168,106,0.07);
+}
+.cover-drop input[type=file] {
+  position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+}
+.cover-drop-icon  { font-size: 20px; }
+.cover-drop-label { font-size: 10px; font-weight: 600; color: var(--muted); text-align: center; line-height: 1.4; }
+
+.cover-url-row {
+  display: flex; gap: 6px; width: 100%;
+}
+.cover-url-input {
+  flex: 1; background: var(--navy-3); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px; padding: 8px 10px; color: var(--white);
+  font-family: 'Inter', sans-serif; font-size: 11px; outline: none;
+  transition: border-color 0.2s; min-width: 0;
+}
+.cover-url-input:focus { border-color: var(--gold); }
+.cover-url-input::placeholder { color: var(--muted); }
+.cover-url-btn {
+  background: var(--gold); color: var(--navy); border: none; border-radius: 6px;
+  padding: 8px 12px; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700;
+  cursor: pointer; white-space: nowrap; transition: background 0.15s; flex-shrink: 0;
+}
+.cover-url-btn:hover { background: #d4b47a; }
+
+.cover-close-btn {
+  background: transparent; border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px; padding: 6px 12px; color: var(--muted);
+  font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600;
+  cursor: pointer; width: 100%; transition: all 0.15s;
+}
+.cover-close-btn:hover { border-color: rgba(255,255,255,0.25); color: var(--white); }
+
+/* edit pencil button on card */
+.card-edit-btn {
+  position: absolute; top: 7px; right: 7px; z-index: 5;
+  width: 28px; height: 28px; border-radius: 6px;
+  background: rgba(10,14,26,0.8); border: 1px solid rgba(255,255,255,0.12);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; opacity: 0; transition: opacity 0.18s, background 0.15s;
+  color: var(--muted);
+}
+.ref-card:hover .card-edit-btn { opacity: 1; }
+.card-edit-btn:hover { background: rgba(201,168,106,0.2); color: var(--gold); }
+@media (hover: none) { .card-edit-btn { opacity: 1; } }
+
+/* ── TOAST ───────────────────────────────────────── */
+.toast {
+  position: fixed; bottom: 24px; left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--navy-3); border: 1px solid rgba(201,168,106,0.3);
+  color: var(--white); padding: 10px 20px; border-radius: 10px;
+  font-size: 13px; font-weight: 500; z-index: 300;
+  transition: transform 0.28s; white-space: nowrap; pointer-events: none;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ── DESKTOP ADJUSTMENTS ─────────────────────────── */
+@media (min-width: 600px) {
+  .modal-overlay { align-items: center; padding: 24px; }
+  .modal { border-radius: 12px; border-bottom: 1px solid rgba(201,168,106,0.15); max-height: 90vh; }
+  .modal-handle { display: none; }
+  .modal-row { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 800px) {
+  .ref-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+}
+@media (min-width: 1200px) {
+  .ref-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+}
+@media (max-width: 400px) {
+  .tab-btn { font-size: 12px; padding: 12px 14px 10px; gap: 5px; }
+  .tab-count { display: none; }
+  .header-text p { display: none; }
+  .modal-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-mark">C</div>
+  <div class="header-text">
+    <h1>Calp — Referências</h1>
+    <p>Uso interno do time</p>
+  </div>
+  <div class="header-actions">
+    <div class="search-wrap">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input class="search-box" type="search" placeholder="Buscar..." oninput="filterCards(this.value)" id="search-input">
+    </div>
+    <button class="btn-add-main" onclick="openModal()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 5v14M5 12h14"/></svg>
+      Adicionar
+    </button>
+  </div>
+</header>
+
+<!-- NAV -->
+<div class="nav-wrapper"><nav id="main-nav"></nav></div>
+
+<!-- MAIN -->
+<main id="main-content"></main>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModalOnOverlay(event)">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h3>Adicionar referência</h3>
+    <p>Cole o link e dê contexto para o time.</p>
+
+    <div class="tip-box">
+      <strong>Preview de imagem:</strong> YouTube preenche automaticamente. Para Instagram, abra o post, segure a imagem → "Copiar imagem" → cole a URL aqui, ou use um print hospedado no <a href="https://imgbb.com" target="_blank" style="color:var(--gold)">imgbb.com</a>.
+    </div>
+
+    <div class="mf">
+      <label>Título</label>
+      <input type="text" id="m-title" placeholder="Ex: Flow Podcast — cenário cinematográfico">
+    </div>
+    <div class="mf">
+      <label>Link do conteúdo (URL)</label>
+      <input type="url" id="m-url" placeholder="https://..." oninput="autoFillFromUrl(this.value)">
+    </div>
+    <div class="mf">
+      <label>URL da imagem de capa <span style="color:var(--muted);font-weight:400;text-transform:none">(auto para YouTube)</span></label>
+      <input type="url" id="m-img" placeholder="https://... (opcional)">
+    </div>
+    <div class="modal-row">
+      <div class="mf">
+        <label>Gênero</label>
+        <select id="m-genre"></select>
+      </div>
+      <div class="mf">
+        <label>Tipo</label>
+        <select id="m-type">
+          <option value="reel">Reel</option>
+          <option value="post">Post / Feed</option>
+          <option value="perfil">Perfil</option>
+          <option value="youtube">YouTube</option>
+          <option value="carrossel">Carrossel</option>
+          <option value="thumbnail">Thumbnail</option>
+          <option value="foto">Foto</option>
+          <option value="outro">Outro</option>
+        </select>
+      </div>
+    </div>
+    <div class="mf">
+      <label>O que observar</label>
+      <textarea id="m-note" placeholder="Ex: Gancho nos primeiros 3s, legenda animada no beat..."></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-gold" onclick="addItem()">Adicionar referência</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── GENRES ───────────────────────────────────────
+const GENRES = [
+  { id:"fitness",   label:"Fitness",              emoji:"💪", color:"#e05c3a", desc:"Esporte, saúde e treino" },
+  { id:"industria", label:"Indústria & Obras",    emoji:"🏗",  color:"#4a8fc1", desc:"Industrial, construção e obras" },
+  { id:"marketing", label:"Marketing",            emoji:"📣", color:"#9b59d0", desc:"Social media, design e estratégia" },
+  { id:"podcast",   label:"Podcasts & Thumbnails",emoji:"🎙", color:"#c9a86a", desc:"Podcasts e capas de YouTube" },
+  { id:"educacao",  label:"Educação",             emoji:"📚", color:"#2ebd6b", desc:"Conteúdo educativo e institucional" },
+  { id:"foto",      label:"Fotografia de Feed",   emoji:"📷", color:"#e8936a", desc:"Fotografia editorial e feed" },
+  { id:"turismo",   label:"Turismo & Eventos",    emoji:"✈️", color:"#3ab8c8", desc:"Turismo, eventos e experiências" },
+];
+
+// ─── TYPE CONFIG ──────────────────────────────────
+const TC = {
+  reel:      { label:"Reel",      ph:"🎬", ratio:"portrait"  },
+  post:      { label:"Post",      ph:"🖼",  ratio:"square"    },
+  perfil:    { label:"Perfil",    ph:"👤", ratio:"square"    },
+  youtube:   { label:"YouTube",   ph:"▶",  ratio:"landscape" },
+  carrossel: { label:"Carrossel", ph:"🃏", ratio:"landscape" },
+  thumbnail: { label:"Thumb",     ph:"🖼",  ratio:"landscape" },
+  foto:      { label:"Foto",      ph:"📷", ratio:"square"    },
+  outro:     { label:"Outro",     ph:"🔗", ratio:"landscape" },
+};
+const tc = t => TC[t] || TC.outro;
+
+// ─── INITIAL DATA ─────────────────────────────────
+const SEED = {
+  fitness: [
+    { title:"Reel Fitness #1", url:"https://www.instagram.com/reel/DOE3CYtE4IP/", type:"reel", note:"Ritmo de corte e transição no beat" },
+    { title:"Reel Fitness #2", url:"https://www.instagram.com/reel/DRizC7aE8AT/", type:"reel", note:"Gancho de abertura e uso de legenda" },
+    { title:"Reel Fitness #3", url:"https://www.instagram.com/reel/DEfot2OMZLR/", type:"reel", note:"Composição de cena e iluminação" },
+  ],
+  industria: [
+    { title:"Reel Indústria #1",  url:"https://www.instagram.com/reel/DZs5kfPjJGM/", type:"reel",   note:"Tomadas de processo e ambiente fabril" },
+    { title:"Reel Indústria #2",  url:"https://www.instagram.com/reel/DZDUiKVPnQ3/", type:"reel",   note:"Transição e ritmo de edição" },
+    { title:"Moon & Baker",       url:"https://www.instagram.com/moonandbaker",       type:"perfil", note:"Referência de feed e identidade visual" },
+    { title:"Reel Obra #1",       url:"https://www.instagram.com/reel/DVd43NmDDR7/", type:"reel",   note:"Drone + plano detalhe de obra" },
+    { title:"Post Obras #1",      url:"https://www.instagram.com/p/DTQSQI-Dchn/",    type:"post",   note:"Composição e cor de post estático" },
+    { title:"Reel Construção #1", url:"https://www.instagram.com/reel/DJwSRj0qu7q/", type:"reel",   note:"Timelapse e planos de detalhe" },
+    { title:"Reel Construção #2", url:"https://www.instagram.com/reel/DWTnFkrAY8X/", type:"reel",   note:"Narração em off + texto onscreen" },
+    { title:"Reel Construção #3", url:"https://www.instagram.com/reel/DaH3f6YBhQJ/", type:"reel",   note:"Montagem de antes e depois" },
+  ],
+  marketing: [
+    { title:"Brands Decoded",          url:"https://www.instagram.com/brandsdecoded__",        type:"perfil", note:"Carrossel educativo com design consistente" },
+    { title:"Blank School BR",         url:"https://www.instagram.com/blankschoolbr",          type:"perfil", note:"Arte estática editorial e didática" },
+    { title:"Academia BR Social Media",url:"https://www.instagram.com/academiabrsocialmedia",  type:"perfil", note:"Templates de feed e identidade visual" },
+    { title:"Alice de Santana",        url:"https://www.instagram.com/alicedesanttana",        type:"perfil", note:"Personal brand limpo, tipografia forte" },
+    { title:"Hanah Franklin",          url:"https://www.instagram.com/hanahfranklin",          type:"perfil", note:"Feed editorial minimalista" },
+    { title:"Abdelrhman 247",          url:"https://www.instagram.com/abdelrhman_247",         type:"perfil", note:"Motion e carrossel de design" },
+  ],
+  podcast: [
+    { title:"Reel Podcast #1",    url:"https://www.instagram.com/reel/DZbWOUQMBO7/",     type:"reel",    note:"Abertura e gancho de corte" },
+    { title:"Reel Podcast #2",    url:"https://www.instagram.com/reel/DTV8QI3kZCW/",     type:"reel",    note:"Legenda animada e ritmo de fala" },
+    { title:"Reel Podcast #3",    url:"https://www.instagram.com/reel/DZsKYmMoRmi/",     type:"reel",    note:"Multicâmera e corte dinâmico" },
+    { title:"Reel Podcast #4",    url:"https://www.instagram.com/reel/DZfb9VOh7Z9/",     type:"reel",    note:"Uso de trilha e transição" },
+    { title:"Reel Podcast #5",    url:"https://www.instagram.com/reel/DZvXEeqzZyC/",     type:"reel",    note:"Lower thirds e identidade visual" },
+    { title:"Diary of a CEO",     url:"https://www.youtube.com/@TheDiaryOfACEO",         type:"youtube", note:"Thumbnail de alto CTR — expressão + título curto" },
+    { title:"Chris Williamson",   url:"https://www.youtube.com/@ChrisWillx",             type:"youtube", note:"Cenário minimalista, paleta fria, setup impecável" },
+    { title:"Joel Jota",          url:"https://www.youtube.com/@JoelJota",               type:"youtube", note:"Produção brasileira de alto nível, thumbnail forte" },
+    { title:"Como Você Fez Isso", url:"https://www.youtube.com/@comovcfezisso/videos",   type:"youtube", note:"Edição dinâmica e thumbnails consistentes" },
+  ],
+  educacao: [
+    { title:"Post Educação #1", url:"https://www.instagram.com/p/DS8114WiYrw/", type:"post",   note:"Estrutura de carrossel educativo" },
+    { title:"G4 Business",      url:"https://www.instagram.com/g4.business",    type:"perfil", note:"Feed institucional com autoridade" },
+    { title:"O Novo Mercado",   url:"https://www.instagram.com/onovomercado",   type:"perfil", note:"Conteúdo educativo com identidade de cor forte" },
+  ],
+  foto: [
+    { title:"South Optic",      url:"https://www.instagram.com/southoptic",       type:"perfil", note:"Color grading cinematográfico" },
+    { title:"Flo Pernet",       url:"https://www.instagram.com/flo_pernet",       type:"perfil", note:"Retratos com luz natural e composição editorial" },
+    { title:"Bakhodur Yusupov", url:"https://www.instagram.com/bakhodur.yusupov", type:"perfil", note:"Tonalidade de cor e mise en scène" },
+    { title:"Alessio Ardenghi", url:"https://www.instagram.com/alessioardenghi",  type:"perfil", note:"Fotografia corporativa com narrativa visual" },
+    { title:"Os França",        url:"https://www.instagram.com/osfranca_",        type:"perfil", note:"Feed de fotografia de eventos e retratos" },
+  ],
+  turismo: [
+    { title:"Academia de Vendas MB", url:"https://www.instagram.com/academiadevendasmb",   type:"perfil", note:"Conteúdo de evento e autoridade" },
+    { title:"TXC Josh",              url:"https://www.instagram.com/txcjosh",               type:"perfil", note:"Lifestyle e turismo com edição clean" },
+    { title:"Post Turismo #1",       url:"https://www.instagram.com/p/DRcGJVtjj7D/",       type:"post",   note:"Composição de foto de localização" },
+    { title:"Reel Turismo #1",       url:"https://www.instagram.com/reel/DJgQZ6SsB4L/",    type:"reel",   note:"Transição de paisagem e trilha" },
+    { title:"Post Evento #1",        url:"https://www.instagram.com/p/DLaJKWIsOtM/",       type:"post",   note:"Cobertura de evento — composição e luz" },
+    { title:"Post Evento #2",        url:"https://www.instagram.com/p/DVZWb92Eq_d/",       type:"post",   note:"Arte de divulgação de evento" },
+    { title:"Reel Evento #1",        url:"https://www.instagram.com/reel/DTymXg9kuSW/",    type:"reel",   note:"Highlight de evento com ritmo musical" },
+    { title:"Reel Evento #2",        url:"https://www.instagram.com/reel/DPTW5OQDvYY/",    type:"reel",   note:"Abertura de reel de turismo — gancho visual" },
+    { title:"Reel Evento #3",        url:"https://www.instagram.com/reel/DZ_Ww0zFaAY/",    type:"reel",   note:"Bastidores de produção de evento" },
+    { title:"Reel Evento #4",        url:"https://www.instagram.com/reel/DVGXyckEU5R/",    type:"reel",   note:"Cobertura aérea + close de detalhe" },
+  ],
+};
+
+// ─── STATE ────────────────────────────────────────
+let data = JSON.parse(localStorage.getItem('calp-refs-v2') || 'null') || JSON.parse(JSON.stringify(SEED));
+let activeGenre = GENRES[0].id;
+function save() { localStorage.setItem('calp-refs-v2', JSON.stringify(data)); }
+
+// ─── YOUTUBE THUMBNAIL ───────────────────────────
+function ytThumb(url) {
+  try {
+    const u = new URL(url);
+    let id = null;
+    if (u.hostname.includes('youtube.com')) {
+      // channel pages — no video id
+      if (u.pathname.startsWith('/@') || u.pathname.startsWith('/channel') || u.pathname.startsWith('/c/')) return null;
+      id = u.searchParams.get('v');
+    } else if (u.hostname === 'youtu.be') {
+      id = u.pathname.slice(1);
+    }
+    if (id) return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+  } catch(e) {}
+  return null;
+}
+
+// ─── INSTAGRAM DETECT ────────────────────────────
+function igType(url) {
+  try {
+    const u = new URL(url);
+    if (!u.hostname.includes('instagram.com')) return null;
+    if (u.pathname.includes('/reel/')) return 'reel';
+    if (u.pathname.includes('/p/'))    return 'post';
+    return 'perfil';
+  } catch(e) { return null; }
+}
+
+// ─── AUTO-FILL FROM URL ──────────────────────────
+function autoFillFromUrl(url) {
+  if (!url) return;
+  // YouTube thumb
+  const thumb = ytThumb(url);
+  const imgInput = document.getElementById('m-img');
+  if (thumb && !imgInput.value) imgInput.value = thumb;
+
+  // Auto type
+  const typeSelect = document.getElementById('m-type');
+  const ig = igType(url);
+  if (ig) typeSelect.value = ig;
+  try {
+    const u = new URL(url);
+    if (u.hostname.includes('youtube.com') || u.hostname === 'youtu.be') typeSelect.value = 'youtube';
+  } catch(e) {}
+
+  // Auto title from domain
+  const titleInput = document.getElementById('m-title');
+  if (!titleInput.value) {
+    try {
+      const u = new URL(url);
+      const slug = u.pathname.replace(/\/$/, '').split('/').filter(Boolean).pop() || u.hostname;
+      titleInput.value = slug.replace(/_/g,' ').replace(/-/g,' ');
+    } catch(e) {}
+  }
+}
+
+// ─── BUILD NAV ───────────────────────────────────
+function buildNav() {
+  const nav = document.getElementById('main-nav');
+  nav.innerHTML = '';
+  GENRES.forEach(g => {
+    const count = (data[g.id] || []).length;
+    const btn = document.createElement('button');
+    btn.className = 'tab-btn' + (g.id === activeGenre ? ' active' : '');
+    btn.id = 'tab-' + g.id;
+    btn.onclick = () => switchGenre(g.id);
+    btn.innerHTML = `<span class="tab-dot" style="background:${g.color}"></span>${g.label}<span class="tab-count">${count}</span>`;
+    nav.appendChild(btn);
+  });
+}
+
+// ─── BUILD MAIN ──────────────────────────────────
+function buildMain() {
+  const main = document.getElementById('main-content');
+  main.innerHTML = '';
+  GENRES.forEach(g => {
+    const sec = document.createElement('section');
+    sec.className = 'genre-section' + (g.id === activeGenre ? ' active' : '');
+    sec.id = 'section-' + g.id;
+
+    sec.innerHTML = `
+      <div class="genre-header">
+        <div class="genre-icon" style="background:${g.color}22">${g.emoji}</div>
+        <div class="genre-header-text">
+          <h2>${g.label}</h2>
+          <p>${g.desc}</p>
+        </div>
+      </div>`;
+
+    const items = data[g.id] || [];
+    // group by type
+    const byType = {};
+    items.forEach(item => { const t = item.type||'outro'; (byType[t]=byType[t]||[]).push(item); });
+
+    const ORDER = ['reel','youtube','perfil','post','carrossel','thumbnail','foto','outro'];
+    ORDER.forEach(t => {
+      if (!byType[t]?.length) return;
+      const cfg = tc(t);
+      const wrap = document.createElement('div');
+      wrap.innerHTML = `<div class="sub-label">${cfg.ph} ${cfg.label}s</div>`;
+      const grid = document.createElement('div');
+      grid.className = 'ref-grid';
+      grid.dataset.genre = g.id;
+      grid.dataset.type  = t;
+      byType[t].forEach(item => grid.appendChild(makeCard(item, g)));
+      // add card per type
+      const ab = document.createElement('button');
+      ab.className = 'add-card';
+      ab.onclick = () => openModal(g.id, t);
+      ab.innerHTML = `<span class="plus">+</span><span>${cfg.label}</span>`;
+      grid.appendChild(ab);
+      wrap.appendChild(grid);
+      sec.appendChild(wrap);
+    });
+
+    if (!items.length) {
+      const ed = document.createElement('div');
+      ed.innerHTML = `<div class="ref-grid"><div class="add-card" style="min-height:130px;cursor:pointer" onclick="openModal('${g.id}')"><span class="plus">+</span><span>Adicionar primeira referência</span></div></div>`;
+      sec.appendChild(ed);
+    }
+
+    const fab = document.createElement('button');
+    fab.className = 'add-genre-btn';
+    fab.onclick = () => openModal(g.id);
+    fab.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 5v14M5 12h14"/></svg> Adicionar em ${g.label}`;
+    sec.appendChild(fab);
+
+    main.appendChild(sec);
+  });
+}
+
+// ─── MAKE CARD ───────────────────────────────────
+function makeCard(item, g) {
+  const cfg = tc(item.type);
+  const a = document.createElement('a');
+  a.className = 'ref-card';
+  a.href = item.url || '#';
+  a.target = '_blank'; a.rel = 'noopener noreferrer';
+  a.dataset.title = (item.title||'').toLowerCase();
+  a.dataset.note  = (item.note||'').toLowerCase();
+  a.dataset.type  = item.type||'';
+
+  // resolve image: stored img OR youtube auto
+  const imgSrc = item.img || ytThumb(item.url||'') || '';
+
+  let domain = '';
+  try { domain = new URL(item.url).hostname.replace('www.',''); } catch(e) {}
+
+  const thumbContent = imgSrc
+    ? `<img class="card-thumb" src="${imgSrc}" alt="${item.title||''}" loading="lazy"
+         onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+    : '';
+  const phStyle = imgSrc ? 'display:none' : '';
+
+  // unique id para este card (baseado em index do array)
+  const cardId = `card-${g.id}-${Math.random().toString(36).slice(2,7)}`;
+  a.id = cardId;
+
+  a.innerHTML = `
+    <div class="card-thumb-wrap ratio-${cfg.ratio}">
+      ${thumbContent}
+      <div class="thumb-ph" style="${phStyle};background:${g.color}10">
+        <span class="ph-ico" style="color:${g.color}">${cfg.ph}</span>
+        <span class="ph-lbl" style="color:${g.color}99">${cfg.label}</span>
+      </div>
+      <div class="ph-badge" style="background:${g.color}cc">${cfg.label}</div>
+      <div class="card-overlay">
+        <a class="overlay-btn" href="${item.url||'#'}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">↗ Abrir</a>
+      </div>
+
+      <!-- botão lápis -->
+      <button class="card-edit-btn" title="Adicionar capa" onclick="toggleCoverPanel(event,'${cardId}')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+          <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+        </svg>
+      </button>
+
+      <!-- painel de capa -->
+      <div class="cover-panel" id="cp-${cardId}">
+        <div class="cover-drop" id="drop-${cardId}"
+          ondragover="event.preventDefault();this.classList.add('dragover')"
+          ondragleave="this.classList.remove('dragover')"
+          ondrop="handleDrop(event,'${cardId}','${g.id}')">
+          <input type="file" accept="image/*" onchange="handleFile(event,'${cardId}','${g.id}')">
+          <span class="cover-drop-icon">🖼</span>
+          <span class="cover-drop-label">Arraste uma imagem<br>ou toque para escolher</span>
+        </div>
+        <div class="cover-url-row">
+          <input class="cover-url-input" type="url" placeholder="Colar URL da imagem..." id="curl-${cardId}">
+          <button class="cover-url-btn" onclick="applyCoverUrl('${cardId}','${g.id}')">OK</button>
+        </div>
+        <button class="cover-close-btn" onclick="toggleCoverPanel(event,'${cardId}')">Cancelar</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-src" style="color:${g.color}">${domain||g.label}</div>
+      <div class="card-title">${item.title||'Sem título'}</div>
+      ${item.note?`<div class="card-note">${item.note}</div>`:''}
+    </div>`;
+
+  // impedir que clique no card abra link quando cover panel está ativo
+  a.addEventListener('click', e => {
+    if (a.classList.contains('cover-open')) e.preventDefault();
+  });
+
+  return a;
+}
+
+// ─── COVER PANEL LOGIC ───────────────────────────
+function toggleCoverPanel(e, cardId) {
+  e.preventDefault(); e.stopPropagation();
+  const card = document.getElementById(cardId);
+  if (!card) return;
+  // fecha todos os outros
+  document.querySelectorAll('.ref-card.cover-open').forEach(c => { if (c.id !== cardId) c.classList.remove('cover-open'); });
+  card.classList.toggle('cover-open');
+  if (card.classList.contains('cover-open')) {
+    setTimeout(() => document.getElementById('curl-'+cardId)?.focus(), 50);
+  }
+}
+
+function applyCoverUrl(cardId, genreId) {
+  const input = document.getElementById('curl-'+cardId);
+  const url = input?.value.trim();
+  if (!url) { showToast('Cole uma URL válida'); return; }
+  saveCardCover(cardId, genreId, url);
+}
+
+function handleFile(e, cardId, genreId) {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => saveCardCover(cardId, genreId, ev.target.result);
+  reader.readAsDataURL(file);
+}
+
+function handleDrop(e, cardId, genreId) {
+  e.preventDefault();
+  document.getElementById('drop-'+cardId)?.classList.remove('dragover');
+  const file = e.dataTransfer?.files?.[0];
+  if (!file || !file.type.startsWith('image/')) { showToast('Solte uma imagem'); return; }
+  const reader = new FileReader();
+  reader.onload = ev => saveCardCover(cardId, genreId, ev.target.result);
+  reader.readAsDataURL(file);
+}
+
+function saveCardCover(cardId, genreId, imgSrc) {
+  // encontrar item no data pelo cardId (procura pelo elemento DOM e pega href)
+  const card = document.getElementById(cardId);
+  if (!card) return;
+  const href = card.getAttribute('href');
+  const genre = data[genreId] || [];
+  const item = genre.find(i => i.url === href);
+  if (item) {
+    item.img = imgSrc;
+    save();
+  }
+  // atualizar thumb no DOM sem rebuild completo
+  const wrap = card.querySelector('.card-thumb-wrap');
+  if (!wrap) return;
+  let img = wrap.querySelector('.card-thumb');
+  const ph  = wrap.querySelector('.thumb-ph');
+  if (!img) {
+    img = document.createElement('img');
+    img.className = 'card-thumb';
+    img.loading = 'lazy';
+    wrap.insertBefore(img, wrap.firstChild);
+  }
+  img.src = imgSrc;
+  img.style.display = '';
+  if (ph) ph.style.display = 'none';
+  card.classList.remove('cover-open');
+  showToast('Capa adicionada!');
+}
+
+// ─── SWITCH GENRE ────────────────────────────────
+function switchGenre(id) {
+  activeGenre = id;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.genre-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('tab-'+id)?.classList.add('active');
+  document.getElementById('section-'+id)?.classList.add('active');
+  // scroll tab into view
+  document.getElementById('tab-'+id)?.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+  const si = document.getElementById('search-input');
+  if (si) { si.value=''; filterCards(''); }
+}
+
+// ─── SEARCH ──────────────────────────────────────
+function filterCards(q) {
+  const query = q.toLowerCase().trim();
+  const sec = document.getElementById('section-'+activeGenre);
+  if (!sec) return;
+  sec.querySelectorAll('.ref-card').forEach(c => {
+    const match = !query ||
+      (c.dataset.title||'').includes(query) ||
+      (c.dataset.note||'').includes(query)  ||
+      (c.dataset.type||'').includes(query);
+    c.classList.toggle('hidden', !match);
+  });
+}
+
+// ─── MODAL ───────────────────────────────────────
+let _mg = null, _mt = null;
+
+function openModal(genre, type) {
+  _mg = genre || activeGenre; _mt = type || null;
+  const gs = document.getElementById('m-genre');
+  gs.innerHTML = '';
+  GENRES.forEach(g => {
+    const o = document.createElement('option');
+    o.value = g.id; o.textContent = g.label;
+    if (g.id === _mg) o.selected = true;
+    gs.appendChild(o);
+  });
+  if (_mt) document.getElementById('m-type').value = _mt;
+  document.getElementById('modal').classList.add('open');
+  document.getElementById('m-url').focus();
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  ['m-title','m-url','m-img','m-note'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
+  _mg = null; _mt = null;
+}
+
+function closeModalOnOverlay(e) { if (e.target.id==='modal') closeModal(); }
+
+function addItem() {
+  const title = document.getElementById('m-title').value.trim();
+  const url   = document.getElementById('m-url').value.trim();
+  const img   = document.getElementById('m-img').value.trim();
+  const note  = document.getElementById('m-note').value.trim();
+  const genre = document.getElementById('m-genre').value;
+  const type  = document.getElementById('m-type').value;
+  if (!title && !url) { showToast('Preencha pelo menos o link'); return; }
+  if (!data[genre]) data[genre] = [];
+  data[genre].push({ title: title||(url.split('/').filter(Boolean).pop()||url), url, img, note, type });
+  save(); buildNav(); buildMain(); switchGenre(genre);
+  closeModal(); showToast('Referência adicionada!');
+}
+
+// ─── TOAST ───────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ─── INIT ────────────────────────────────────────
+buildNav(); buildMain();
+document.addEventListener('keydown', e => { if (e.key==='Escape') closeModal(); });
+
+// scroll selected tab into view on load
+setTimeout(() => document.getElementById('tab-'+activeGenre)?.scrollIntoView({block:'nearest',inline:'center'}), 100);
+</script>
+</body>
+</html>
